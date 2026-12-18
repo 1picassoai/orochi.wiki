@@ -11,10 +11,10 @@ OROCHI is a bare-metal **Pure Vulkan 1.2** runtime (`0% CUDA`, `0% Python`) that
 
 | Model | Architecture | Raw Size | Measured Speed | Active VRAM | Status |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `Qwen/Qwen3.8-27B` | Full Dense (Hybrid DeltaNet + GQA) | 55.6 GB | **16.77 tok/s** | 7.42 GiB | **Live Verified (`v0.2.1`)** |
-| `mistralai/Mistral-Small-24B-Instruct-2501` | Full Dense (GQA) | 47.1 GB | **20.94 tok/s** | 7.45 GiB | **Silicon Verified (`v0.2.2` rolling out)** |
-| `Qwen/Qwen3.5-35B-A3B` | MoE (256 experts) | 71.9 GB | **31.0 tok/s** | 7.34 GiB | **Live Verified (`v0.2.1`)** |
-| `nvidia/NVIDIA-Nemotron-3.5-Decision-8B` | Bidirectional Decision Engine | 16.0 GB | **18.4 ms/batch** | 5.80 GiB | **Live Verified (`v0.2.1`)** |
+| `Qwen/Qwen3.8-27B` | Full Dense (Hybrid DeltaNet + GQA) | 55.6 GB | **16.77 tok/s** (17.62 peak) | 7.47 GiB | **Live Verified (`v0.2.1`)** — `78.05%` HumanEval |
+| `mistralai/Mistral-Small-24B-Instruct-2501` | Full Dense (GQA) | 47.1 GB | **20.94 tok/s** (21.45 peak) | 7.45 GiB | **Silicon Verified (`v0.2.2` rolling out)** |
+| `Qwen/Qwen3.5-35B-A3B` | MoE (256 experts, 3B active) | 71.9 GB | **21.35 tok/s** (31.15 peak) | 7.38 GiB | **Live Verified (`v0.2.1`)** — `90.85%` HumanEval |
+| `nvidia/NVIDIA-Nemotron-3.5-Decision-8B` | Bidirectional Decision Engine | 16.98 GB | **397 ms/dec** (322 ms 4-Q) | 3.92 GiB | **Live Verified (`v0.2.1`)** — `11/11` vs BF16 |
 
 ---
 
@@ -25,7 +25,7 @@ Target speed on 8 GB GPUs: **`~15–22+ tok/s`**
 
 | Hugging Face Repo | Family | Raw BF16 | Status |
 | :--- | :--- | :---: | :--- |
-| `Qwen/Qwen3.8-27B` | Qwen | 55.6 GB | **Live Verified (`v0.2.1`)** — `16.77 tok/s`, `90.85%` HumanEval |
+| `Qwen/Qwen3.8-27B` | Qwen | 55.6 GB | **Live Verified (`v0.2.1`)** — `16.77 tok/s`, `78.05%` HumanEval |
 | `mistralai/Mistral-Small-24B-Instruct-2501` | Mistral | 47.1 GB | **Silicon Verified (`v0.2.2`)** — `20.94 tok/s` |
 | `google/gemma-4-31B-it` | Gemma 4 | 62.6 GB | **Universal primitives built (`v0.2.2`)** |
 | `google/gemma-3-27b-it` | Gemma 3 | 54.8 GB | Drop-in (`v0.2.2`) |
